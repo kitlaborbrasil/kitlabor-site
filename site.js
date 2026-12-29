@@ -116,3 +116,6 @@ const cf=document.getElementById('cert');if(cf){const lo=document.getElementById
 {const R=document.documentElement;let y0=0;addEventListener('scroll',()=>{const y=scrollY;R.classList.toggle('rolou',y>40);if(Math.abs(y-y0)>6){R.classList.toggle('some',y>y0&&y>140&&!document.querySelector('.topo nav.on'));y0=y}},{passive:true})}
 /* links como produtos#frascos abrem a busca já filtrada */
 {const f={placas:'Placa',frascos:'Frasco',tubos:'Tubo',chromagar:'CHROMagar'}[location.hash.slice(1)],b=f&&document.querySelector(`.filtros [data-f="${f}"]`);if(b){b.click();addEventListener('load',()=>document.getElementById('meios').scrollIntoView())}}
+/* TESTE: alterna as duas opções da seção de produtos da home. Remover depois da escolha. */
+{const o=document.getElementById('oferta');if(o){const K='oferta-teste',poe=n=>{o.querySelectorAll('section').forEach(s=>s.hidden=s.dataset.o!==n);o.querySelectorAll('.tst button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===n));try{sessionStorage.setItem(K,n)}catch{}};let n=new URLSearchParams(location.search).get('opcao');if(!n)try{n=sessionStorage.getItem(K)}catch{}
+ poe(n==='2'?'2':'1');o.querySelector('.tst').onclick=e=>{if(e.target.dataset.o)poe(e.target.dataset.o)};if(location.hash==='#oferta')addEventListener('load',()=>o.scrollIntoView({behavior:'instant'}))}}
