@@ -64,7 +64,7 @@ if(ab){ab.innerHTML='<option value="">O que você produz ou analisa?</option>'+[
 for(const v of document.querySelectorAll('[data-vit]')){const B=[...v.querySelectorAll('.abas button')],I=[...v.querySelectorAll('.palco img')];
  const vai=n=>{B.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n)});I.forEach((x,i)=>x.classList.toggle('on',i===n))};
  B.forEach((b,i)=>b.onclick=()=>vai(i));vai(0)}
-const bu=document.getElementById('busca');if(bu){const L=[...document.querySelectorAll('.lm label')],F=[...document.querySelectorAll('.filtros button')],or=document.getElementById('orca');let fm='';
+const bu=document.getElementById('busca');if(bu){const L=[...document.querySelectorAll('.lm label')],F=[...document.querySelectorAll('.filtros button')],or=document.getElementById('orca');document.querySelectorAll('.fab .paineis a').forEach(a=>a.addEventListener('click',()=>F.find(b=>b.dataset.f===a.dataset.f).click()));let fm='';
  const lim=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const ve=()=>{const t=lim(bu.value);let n=0;for(const l of L){const ok=l.dataset.n.includes(t)&&(!fm||l.dataset.f.split('|').includes(fm));l.hidden=!ok;n+=ok}document.getElementById('nada').hidden=n>0};
  const so=()=>{const S=L.map(l=>l.firstChild).filter(i=>i.checked);document.getElementById('conta').textContent=S.length?(S.length>1?S.length+' meios marcados':'1 meio marcado'):'';
