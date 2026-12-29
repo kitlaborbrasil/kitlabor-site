@@ -50,7 +50,7 @@ for(const el of document.querySelectorAll('[data-calc]')){
   if(!ps){q('.out').innerHTML='<div class="res"><p class="g">A IN 161/2022 não traz padrão específico para cerveja. O controle segue a especificação da cervejaria, e nossas microbiologistas ajudam a montar o plano.</p></div>';res=`Produto: ${nome}\nLotes por mês: ${L}`}
   else{const lote=ps.reduce((t,p)=>t+(p[1]??a),0);
    q('.out').innerHTML=`<div class="linha"><strong class="num">${fmt(lote*L)}</strong><p class="g">ensaios por mês. ${ps.length>1?`São ${ps.length} parâmetros`:'É 1 parâmetro'} e ${lote} ensaios por lote do produto. Base: ${norma}.</p></div>
-   <div><table class="pilha2"><thead><tr><th>Parâmetro</th>${livre?'':'<th>Amostras</th>'}<th>Limite</th><th>Máximo</th></tr></thead><tbody>${ps.map(([n,q,c,m,M])=>`<tr><th scope="row">${n}</th>${livre?'':`<td data-l="Amostras"><span class="am" role="img" aria-label="${q} amostras, ${c} com tolerância">${Array.from({length:q},(_,j)=>`<i class="${j<c?'c':''}"></i>`).join('')}</span></td>`}<td data-l="Limite">${m}</td><td data-l="Máximo">${M||(m===A?'Não se aplica':m)}</td></tr>`).join('')}</tbody></table>
+   <div><table class="pilha2"><thead><tr><th>Parâmetro</th>${livre?'':'<th>Amostras</th>'}<th>Limite</th><th>Máximo</th></tr></thead><tbody>${ps.map(([n,q,c,m,M])=>`<tr><th scope="row">${n}</th>${livre?'':`<td data-l="Amostras"><span class="am" role="img" aria-label="${q} amostras, ${c} com tolerância">${Array.from({length:q},(_,j)=>`<i class="${j<c?'c':''}"></i>`).join('')}</span></td>`}<td data-l="Limite">${m}</td><td data-l="Máximo"${M?"":' class="na"'}>${M||(m===A?'Não se aplica':m)}</td></tr>`).join('')}</tbody></table>
    <p class="nota">${livre?'A norma traz os limites, mas o número de amostras é definido pela empresa.':'Cada círculo é uma amostra. Os laranjas mostram quantas podem passar do limite sem ultrapassar o máximo.'}</p></div>`;
    res=`Produto: ${nome}\nNorma: ${norma}\nLotes por mês: ${L}\nEnsaios por mês: ${fmt(lote*L)}`}
   q('.wa').href='https://wa.me/5548998220565?text='+encodeURIComponent('Olá! Usei a calculadora do site e quero uma proposta.\n\n'+res);
@@ -76,3 +76,18 @@ const vd=document.getElementById('tour');if(vd){const C=[...document.querySelect
 const m=document.querySelector('.menu');if(m)m.onclick=()=>{const n=document.querySelector('.topo nav');m.setAttribute('aria-expanded',n.classList.toggle('on'))};
 const f=document.querySelector('form.ct');if(f)f.addEventListener('submit',e=>{e.preventDefault();const t=[...new FormData(f)].filter(x=>x[1]).map(([k,v])=>`${k}: ${v}`).join('\n');const a=document.getElementById('abrir');a.href='https://wa.me/5548998220565?text='+encodeURIComponent('Olá! Vim pelo site da Kitlabor.\n\n'+t);a.hidden=false;a.focus()});
 }
+
+/* certificados: consulta os PDFs publicados no WordPress da Kitlabor */
+const cf=document.getElementById('cert');if(cf){const lo=document.getElementById('lote'),ul=document.getElementById('lotes'),ti=document.getElementById('tit');let vez=0,tm;
+ const cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+ const aviso=(t,h,l)=>{const li=cria('li','espera',t+' ');const a=cria('a','',l);a.href=h;li.append(a);ul.replaceChildren(li)};
+ const zap='https://wa.me/5548998220565?text='+encodeURIComponent('Olá! Preciso do certificado de um lote.');
+ const vai=async()=>{const q=lo.value.trim(),n=++vez;ti.textContent=q?'Buscando…':'Últimos certificados';
+  try{const r=await fetch('https://kitlabor.com.br/wp-json/wp/v2/media?'+new URLSearchParams({search:q||'Lote',mime_type:'application/pdf',per_page:q?20:7,_fields:'title,source_url,date'}));if(!r.ok)throw 0;const d=new DOMParser(),L=(await r.json()).map(x=>({...x,t:d.parseFromString(x.title.rendered,'text/html').body.textContent})).filter(x=>/^lote/i.test(x.t)&&x.source_url.startsWith('https://kitlabor.com.br/'));if(n!==vez)return;
+   if(!L.length){ti.textContent='Nenhum certificado encontrado';aviso('Confira os 5 primeiros números da etiqueta. Se o lote estiver certo,',zap,'peça o certificado pelo WhatsApp.');return}
+   if(q)ti.textContent=L.length>1?L.length+' certificados encontrados':'1 certificado encontrado';
+   ul.replaceChildren(...L.map(x=>{const m=x.t.match(/^lote[_\s]*([\d]+)[.\/]?(\d*)[_\s-]*(.*)$/i)||[,x.t,'',''],li=cria('li'),a=cria('a');a.href=x.source_url;a.target='_blank';a.rel='noopener';const s=cria('span');s.append(cria('strong','',m[3]||'Meio de cultura'),cria('em','','Publicado em '+new Date(x.date).toLocaleDateString('pt-BR')));a.append(cria('b','',m[1]+(m[2]?'/'+m[2]:'')),s,cria('u','','Abrir PDF'));li.append(a);return li}))
+  }catch{if(n!==vez)return;ti.textContent='A busca não respondeu';aviso('Tente de novo em instantes ou',"https://kitlabor.com.br/certificados/",'use a busca do site atual.')}};
+ cf.addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);vai();if(innerWidth<901)ti.scrollIntoView({block:'center'})});lo.addEventListener('input',()=>{clearTimeout(tm);if(!lo.value||lo.value.trim().length>3)tm=setTimeout(vai,450)});vai()}
+/* topo: some ao descer a página e volta ao subir */
+{const R=document.documentElement;let y0=0;addEventListener('scroll',()=>{const y=scrollY;R.classList.toggle('rolou',y>40);if(Math.abs(y-y0)>6){R.classList.toggle('some',y>y0&&y>140&&!document.querySelector('.topo nav.on'));y0=y}},{passive:true})}
