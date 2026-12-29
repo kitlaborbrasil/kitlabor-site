@@ -78,9 +78,15 @@ for(const el of document.querySelectorAll('[data-calc]')){
 const ab=document.getElementById('analiso');
 if(ab){ab.innerHTML='<option value="">O que você produz ou analisa?</option>'+['beb','cosm','carn'].map(k=>`<optgroup label="${S[k].nome}">${Object.entries(S[k].p).map(([i,p])=>`<option value="${k}.${i}">${p[0]}</option>`).join('')}</optgroup>`).join('');
  ab.form.addEventListener('submit',e=>{e.preventDefault();location.href='calculadora.html'+(ab.value?'#'+ab.value:'')})}
-for(const v of document.querySelectorAll('[data-vit]')){const B=[...v.querySelectorAll('.abas button')],I=[...v.querySelectorAll('.palco img')];
- const vai=n=>{B.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n)});I.forEach((x,i)=>x.classList.toggle('on',i===n))};
- B.forEach((b,i)=>b.onclick=()=>vai(i));vai(0)}
+for(const v of document.querySelectorAll('[data-vit]')){const B=[...v.querySelectorAll('.abas button')],I=[...v.querySelectorAll('.palco>img')],T=[...v.querySelectorAll('.leg')];let atual=0;
+ const vai=n=>{B.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n)});I.forEach((x,i)=>x.classList.toggle('on',i===n));T.forEach((x,i)=>x.classList.toggle('on',i===n));atual=n};
+ B.forEach((b,i)=>b.onclick=()=>vai(i));vai(0);
+ if(T.length){/* passa sozinho até a pessoa interagir; no computador, troca ao passar o mouse */
+  let tm=0,ho,livre=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const anda=()=>{v.classList.add('anda');tm=setInterval(()=>vai((atual+1)%B.length),5000)},para=()=>{clearInterval(tm);tm=0;v.classList.remove('anda')};
+  const ob=new IntersectionObserver(([e])=>{if(!e.isIntersecting)para();else if(livre&&!tm)anda()},{threshold:.5});ob.observe(v);
+  const fim=()=>{livre=false;para();ob.disconnect()};for(const t of ['pointermove','pointerdown','focusin'])v.addEventListener(t,fim,{once:true});
+  if(matchMedia('(hover:hover)').matches)B.forEach((b,i)=>{b.onpointerenter=()=>{ho=setTimeout(()=>vai(i),110)};b.onpointerleave=()=>clearTimeout(ho)})}}
 const bu=document.getElementById('busca');if(bu){const L=[...document.querySelectorAll('.lm label')],F=[...document.querySelectorAll('.filtros button')],or=document.getElementById('orca');document.querySelectorAll('.fab .paineis a').forEach(a=>a.addEventListener('click',()=>F.find(b=>b.dataset.f===a.dataset.f).click()));let fm='';
  const lim=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const ve=()=>{const t=lim(bu.value);let n=0;for(const l of L){const ok=l.dataset.n.includes(t)&&(!fm||l.dataset.f.split('|').includes(fm));l.hidden=!ok;n+=ok}document.getElementById('nada').hidden=n>0};
@@ -108,3 +114,5 @@ const cf=document.getElementById('cert');if(cf){const lo=document.getElementById
  cf.addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);vai();if(innerWidth<901)ti.scrollIntoView({block:'center'})});lo.addEventListener('input',()=>{clearTimeout(tm);if(!lo.value||lo.value.trim().length>3)tm=setTimeout(vai,450)});vai()}
 /* topo: some ao descer a página e volta ao subir */
 {const R=document.documentElement;let y0=0;addEventListener('scroll',()=>{const y=scrollY;R.classList.toggle('rolou',y>40);if(Math.abs(y-y0)>6){R.classList.toggle('some',y>y0&&y>140&&!document.querySelector('.topo nav.on'));y0=y}},{passive:true})}
+/* links como produtos#frascos abrem a busca já filtrada */
+{const f={placas:'Placa',frascos:'Frasco',tubos:'Tubo',chromagar:'CHROMagar'}[location.hash.slice(1)],b=f&&document.querySelector(`.filtros [data-f="${f}"]`);if(b){b.click();addEventListener('load',()=>document.getElementById('meios').scrollIntoView())}}
