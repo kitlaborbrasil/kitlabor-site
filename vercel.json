@@ -8,7 +8,7 @@
   },
   {
    "source": "/linhas-de-produto",
-   "destination": "/#oferta",
+   "destination": "/produtos",
    "permanent": false
   }
  ],

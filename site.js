@@ -35,7 +35,7 @@ carn:{nome:'Indústria de cárneos e laticínios',aj:['Placas prontas de produç
  qdu:['Queijo com umidade abaixo de 46%',IN+'9b',cq(ec(2,'10','10²'))],
  qmo:['Queijo com umidade de 46% ou mais',IN+'9b',cq(ec(1,'10²','10³'))],
  iog:['Iogurte ou leite fermentado',IN+'9g',[sal(5,0,'25 mL'),ec(2,'3','10','mL'),bl('10²','10³')]]}},
-lab:{nome:'Laboratório ambiental ou de análises de alimentos',aj:['Placas prontas de produção própria, com certificado por lote','CHROMagar para água: AquaCHROM e CCA','CHROMagar para alimentos: STEC, Salmonella Plus e Listeria','Microbiologistas por WhatsApp e telefone'],p:null}};
+lab:{nome:'Laboratório ambiental ou de análises de alimentos',aj:['Meios prontos em placas, frascos e tubos, de fabricação própria','CHROMagar para água: AquaCHROM e CCA','CHROMagar para alimentos: STEC, Salmonella Plus e Listeria','Microbiologistas por WhatsApp e telefone'],p:null}};
 
 const fmt=x=>x.toLocaleString('pt-BR');
 for(const el of document.querySelectorAll('[data-calc]')){
@@ -64,6 +64,12 @@ if(ab){ab.innerHTML='<option value="">O que você produz ou analisa?</option>'+[
 for(const v of document.querySelectorAll('[data-vit]')){const B=[...v.querySelectorAll('.abas button')],I=[...v.querySelectorAll('.palco img')];
  const vai=n=>{B.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n)});I.forEach((x,i)=>x.classList.toggle('on',i===n))};
  B.forEach((b,i)=>b.onclick=()=>vai(i));vai(0)}
+const bu=document.getElementById('busca');if(bu){const L=[...document.querySelectorAll('.lm label')],F=[...document.querySelectorAll('.filtros button')],or=document.getElementById('orca');let fm='';
+ const lim=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const ve=()=>{const t=lim(bu.value);let n=0;for(const l of L){const ok=l.dataset.n.includes(t)&&(!fm||l.dataset.f.split('|').includes(fm));l.hidden=!ok;n+=ok}document.getElementById('nada').hidden=n>0};
+ const so=()=>{const S=L.map(l=>l.firstChild).filter(i=>i.checked);document.getElementById('conta').textContent=S.length?(S.length>1?S.length+' meios marcados':'1 meio marcado'):'';
+  or.href='https://wa.me/5548998220565?text='+encodeURIComponent('Olá! Quero um orçamento de meios de cultura.'+(S.length?'\n\n'+S.map(i=>'- '+i.value).join('\n'):''))};
+ bu.oninput=ve;F.forEach(b=>b.onclick=()=>{fm=b.dataset.f;F.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});ve()});L.forEach(l=>l.firstChild.onchange=so)}
 const vd=document.getElementById('tour');if(vd){const C=[...document.querySelectorAll('.caps button')];
  C.forEach(b=>b.onclick=()=>{vd.currentTime=+b.dataset.t;vd.play().catch(()=>{})});
  vd.ontimeupdate=()=>{const t=vd.currentTime;C.forEach((b,i)=>b.classList.toggle('on',t>=+b.dataset.t&&(!C[i+1]||t<+C[i+1].dataset.t)))}}
