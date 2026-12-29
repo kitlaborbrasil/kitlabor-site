@@ -159,3 +159,9 @@ form.ct{display:grid;grid-template-columns:1fr 1fr;gap:16px}form.ct label{displa
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .foto div .cromo{position:static;display:block;width:clamp(190px,17vw,300px);height:auto;margin:0 0 clamp(22px,4vh,40px);object-fit:contain;-webkit-mask:none;mask:none;filter:none;opacity:1}
+.cca{background:radial-gradient(circle at 76% 50%,#0B4470 0,#06294A 42%,#041A30 100%)}.cca::after{display:none}
+.cca>img{inset:auto;top:50%;right:max(-9vw,-150px);width:auto;height:112%;aspect-ratio:1;max-width:none;object-fit:contain;transform:translateY(-50%);z-index:-1;filter:drop-shadow(0 30px 60px rgba(0,8,18,.55))}
+.cca>div{max-width:min(600px,42vw)}.cca .t1{max-width:9em}
+.nafoto{margin:1.2em 0 0;color:#DCE6EE;font-size:.95em}.cores{list-style:none;margin:.7em 0 0;padding:0;display:grid;gap:.6em}.cores li{display:flex;align-items:center;gap:.75em;color:#fff;font-weight:500;margin:0;padding:0}.cores li::before{display:none}.cores i{flex:none;width:1.15em;height:1.15em;border-radius:50%;box-shadow:0 0 0 3px #D3D4D2}.cores .az{background:#1B1D7E}.cores .rs{background:#A83A66}
+.cca small{right:auto;left:var(--lado)}
+@media(max-width:860px){.cca{min-height:0;padding-top:min(74vw,420px)}.cca>img{top:0;right:-22vw;height:auto;width:104vw;max-width:620px;transform:translateY(-32%)}.cca>div{max-width:none}.cca small{position:static;display:block;margin-top:22px}}
