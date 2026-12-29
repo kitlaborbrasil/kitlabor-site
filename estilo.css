@@ -158,3 +158,4 @@ form.ct{display:grid;grid-template-columns:1fr 1fr;gap:16px}form.ct label{displa
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+.foto div .cromo{position:static;display:block;width:clamp(190px,17vw,300px);height:auto;margin:0 0 clamp(22px,4vh,40px);object-fit:contain;-webkit-mask:none;mask:none;filter:none;opacity:1}
