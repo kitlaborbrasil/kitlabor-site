@@ -85,7 +85,7 @@ for(const v of document.querySelectorAll('[data-vit]')){const B=[...v.querySelec
   let tm=0,ho,livre=!matchMedia('(prefers-reduced-motion:reduce)').matches;
   const anda=()=>{v.classList.add('anda');tm=setInterval(()=>vai((atual+1)%B.length),5000)},para=()=>{clearInterval(tm);tm=0;v.classList.remove('anda')};
   const ob=new IntersectionObserver(([e])=>{if(!e.isIntersecting)para();else if(livre&&!tm)anda()},{threshold:.5});ob.observe(v);
-  const fim=()=>{livre=false;para();ob.disconnect()};for(const t of ['pointermove','pointerdown','focusin'])v.addEventListener(t,fim,{once:true});
+  const fim=()=>{livre=false;para();ob.disconnect()};for(const t of ['pointermove','pointerdown','focusin','click'])v.addEventListener(t,fim,{once:true});
   if(matchMedia('(hover:hover)').matches)B.forEach((b,i)=>{b.onpointerenter=()=>{ho=setTimeout(()=>vai(i),110)};b.onpointerleave=()=>clearTimeout(ho)})}}
 const bu=document.getElementById('busca');if(bu){const L=[...document.querySelectorAll('.lm label')],F=[...document.querySelectorAll('.filtros button')],or=document.getElementById('orca');document.querySelectorAll('.fab .paineis a').forEach(a=>a.addEventListener('click',()=>F.find(b=>b.dataset.f===a.dataset.f).click()));let fm='';
  const lim=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
