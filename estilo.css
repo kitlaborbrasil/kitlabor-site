@@ -78,6 +78,7 @@ th,td{padding:clamp(8px,1.6vh,16px) 24px clamp(8px,1.6vh,16px) 0}thead th{font-w
 .calc label{display:grid;gap:7px;font-weight:600;align-content:start}.calc .campos{display:grid;gap:clamp(12px,2.4vh,22px);margin-top:clamp(16px,3.2vh,32px)}
 select,input,textarea{font:500 16px Montserrat,sans-serif;color:var(--grafite);background:#fff;border:1.5px solid #8798A2;border-radius:6px;min-height:50px;padding:8px 14px;width:100%}
 input[type=range]{padding:0;border:0;background:none;accent-color:var(--laranja);cursor:pointer;min-height:32px}
+.quatro{grid-template-columns:repeat(4,1fr)}.quatro img,.quatro li:last-child img{height:clamp(150px,calc(100svh - 500px),380px);object-fit:contain;background:#F3F3F3;mix-blend-mode:normal}.quatro li:first-child img{object-fit:cover}.quatro li:nth-child(n+3) img{background:#FCFCFC;border:1px solid var(--linha)}.quatro h3{margin-top:12px}.mais{margin-top:clamp(12px,2.4vh,26px);padding-top:clamp(10px,1.8vh,18px);border-top:1px solid var(--linha);color:var(--texto);max-width:none}
 .calc .linha{display:flex;align-items:center;gap:24px;margin-bottom:clamp(8px,2vh,22px)}.calc .num{flex:none;font-size:clamp(58px,min(6.2vw,12vh),100px);line-height:1;letter-spacing:-.04em}
 .calc tbody tr{border-color:#33526F}.calc td,.calc tbody th{padding-block:clamp(6px,1.25vh,12px);font-size:.95em}.calc td{white-space:nowrap}
 .am{display:inline-grid;grid-template-columns:repeat(5,14px);gap:4px;vertical-align:middle}.am i{width:14px;height:14px;border-radius:50%;border:2px solid #fff}.am i.c{background:var(--laranja);border-color:var(--laranja)}
@@ -110,3 +111,5 @@ form.ct{display:grid;grid-template-columns:1fr 1fr;gap:16px}form.ct label{displa
 .pilha2 thead{display:none}.pilha2 tr{display:block;padding:12px 0}.pilha2 th,.pilha2 td{display:block;padding:2px 0!important;white-space:normal}.pilha2 td[data-l]::before{content:attr(data-l) ": ";opacity:.75}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+@media(min-width:560px) and (max-width:900px){.quatro{grid-template-columns:1fr 1fr}}
