@@ -1,7 +1,7 @@
 /* Calculadora de análises. Dados: IN 161/2022, IN 313/2024 e RDC 907/2024 (Anvisa).
    Cada parâmetro: [nome, amostras (n), tolerância (c), limite (m), máximo (M)]. */
 {
-const A='Ausência',IN='IN 161/2022, Anexo I, categoria ',I3='IN 161/2022, alterada pela IN 313/2024, categoria ';
+const A='Ausência',A0=A,IN='IN 161/2022, Anexo I, categoria ',I3='IN 161/2022, alterada pela IN 313/2024, categoria ';
 const sal=(n=5,c=0,u='25 g')=>[`Salmonella (${u})`,n,c,A,''];
 const ec=(c,m,M,u='g')=>[`Escherichia coli (por ${u})`,5,c,m,M];
 const st=(c,m,M)=>['Estafilococos coagulase positiva (por g)',5,c,m,M];
@@ -39,24 +39,41 @@ lab:{nome:'Laboratório ambiental ou de análises de alimentos',aj:['Meios pront
 
 const fmt=x=>x.toLocaleString('pt-BR');
 for(const el of document.querySelectorAll('[data-calc]')){
- const fixo=el.dataset.calc,q=s=>el.querySelector(s);
+ const fixo=el.dataset.calc,q=s=>el.querySelector(s),ol=q('.prods'),mais=q('.mais-p'),det=q('.det'),MAX=15;
  const op=k=>Object.entries(S[k].p).map(([i,p])=>`<option value="${k}.${i}">${p[0]}</option>`).join('');
  const segs=fixo==='todos'?['beb','cosm','carn']:fixo==='lab'?['beb','carn']:[fixo];
- q('.pr').innerHTML=segs.length>1?segs.map(k=>`<optgroup label="${S[k].nome}">${op(k)}</optgroup>`).join(''):op(segs[0]);
+ const opcoes=segs.length>1?segs.map(k=>`<optgroup label="${S[k].nome}">${op(k)}</optgroup>`).join(''):op(segs[0]);
+ const dado=v=>{const [k,i]=v.split('.');return S[k].p[i]},livre=v=>{const p=dado(v)[2];return !!p&&p[0][1]===null};
+ const passo=(c,t,v,m)=>`<label class="ps ${c}"><span>${t}</span><span class="st"><button type="button" data-d="-1" aria-label="Diminuir: ${t}">−</button><input type="number" min="1" max="${m}" value="${v}" inputmode="numeric"><button type="button" data-d="1" aria-label="Aumentar: ${t}">+</button></span></label>`;
+ let modo='p',aberto=0;
+ const linhas=()=>[...ol.children];
+ const novo=v=>{const li=document.createElement('li');li.innerHTML=`<div class="l1"><select class="pr" aria-label="Produto">${opcoes}</select>${passo('lt','Lotes por mês',20,999)}<button type="button" class="tira" aria-label="Remover este produto">×</button></div>${passo('ma','Amostras por lote do produto',1,99)}`;
+  const s=li.querySelector('select'),us=linhas().map(l=>l.querySelector('.pr').value),V=[...s.options].map(o=>o.value);
+  if(!v||!V.includes(v)){const u=us.at(-1),seg=u&&u.split('.')[0];v=V.find(x=>!us.includes(x)&&(!seg||x.startsWith(seg+'.')))||V.find(x=>!us.includes(x))||V[0]}
+  s.value=v;ol.append(li);return li};
+ const val=(l,c,m)=>Math.min(m,Math.max(1,Math.round(+l.querySelector('.'+c+' input').value)||1));
  const calc=()=>{
-  const [k,i]=q('.pr').value.split('.'),[nome,norma,ps]=S[k].p[i],L=+q('.lt').value,livre=!!ps&&ps[0][1]===null,a=+q('.ma').value||1;
-  q('.ltv').textContent=L;q('.lma').hidden=!livre;q('.lma').style.display=livre?'':'none';
-  let res;
-  if(!ps){q('.out').innerHTML='<div class="res"><p class="g">A IN 161/2022 não traz padrão específico para cerveja. O controle segue a especificação da cervejaria, e nossas microbiologistas ajudam a montar o plano.</p></div>';res=`Produto: ${nome}\nLotes por mês: ${L}`}
-  else{const lote=ps.reduce((t,p)=>t+(p[1]??a),0);
-   q('.out').innerHTML=`<div class="linha"><strong class="num">${fmt(lote*L)}</strong><p class="g">ensaios por mês. ${ps.length>1?`São ${ps.length} parâmetros`:'É 1 parâmetro'} e ${lote} ensaios por lote do produto. Base: ${norma}.</p></div>
-   <div><table class="pilha2"><thead><tr><th>Parâmetro</th>${livre?'':'<th>Amostras</th>'}<th>Limite</th><th>Máximo</th></tr></thead><tbody>${ps.map(([n,q,c,m,M])=>`<tr><th scope="row">${n}</th>${livre?'':`<td data-l="Amostras"><span class="am" role="img" aria-label="${q} amostras, ${c} com tolerância">${Array.from({length:q},(_,j)=>`<i class="${j<c?'c':''}"></i>`).join('')}</span></td>`}<td data-l="Limite">${m}</td><td data-l="Máximo"${M?"":' class="na"'}>${M||(m===A?'Não se aplica':m)}</td></tr>`).join('')}</tbody></table>
-   <p class="nota">${livre?'A norma traz os limites, mas o número de amostras é definido pela empresa.':'Cada círculo é uma amostra. Os laranjas mostram quantas podem passar do limite sem ultrapassar o máximo.'}</p></div>`;
-   res=`Produto: ${nome}\nNorma: ${norma}\nLotes por mês: ${L}\nEnsaios por mês: ${fmt(lote*L)}`}
-  q('.wa').href='https://wa.me/5548998220565?text='+encodeURIComponent('Olá! Usei a calculadora do site e quero uma proposta.\n\n'+res);
+  const P=linhas().map(l=>{const v=l.querySelector('.pr').value,[nome,norma,ps]=dado(v),L=val(l,'lt',999),lv=livre(v),a=val(l,'ma',99);l.querySelector('.ma').hidden=!lv;
+   const it=(ps||[]).map(([n,qt,c,m,M])=>({n,q:qt??a,c,m,M,t:(qt??a)*L}));return{nome,norma,ps,L,lv,a,it,t:it.reduce((s,x)=>s+x.t,0)}});
+  const T=P.reduce((s,x)=>s+x.t,0),n=P.length;ol.classList.toggle('um',n<2);mais.hidden=n>=MAX;aberto=Math.min(aberto,n-1);
+  q('.num').textContent=fmt(T);q('.tot').textContent=T||n>1?`ensaios por mês, somando ${n>1?n+' produtos':'todos os lotes do produto'}.`:'Sem padrão específico na norma para este produto.';
+  const A={};for(const p of P)for(const x of p.it){const y=A[x.n]??={t:0,p:new Set};y.t+=x.t;y.p.add(p.nome)}
+  const AL=Object.entries(A).sort((x,y)=>y[1].t-x[1].t);
+  el.querySelectorAll('.modo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===modo));
+  det.innerHTML=modo==='a'?(AL.length?`<table><thead><tr><th>Análise</th><th>Produtos</th><th>Ensaios por mês</th></tr></thead><tbody>${AL.map(([k,x])=>`<tr><th scope="row">${k}</th><td>${x.p.size}</td><td>${fmt(x.t)}</td></tr>`).join('')}</tbody></table>`:'<p class="nota">Nenhuma análise prevista na norma para os produtos escolhidos.</p>')
+   :P.map((p,i)=>`<details${i===aberto?' open':''} data-i="${i}"><summary><span>${p.nome}</span><b>${p.ps?fmt(p.t):'–'}</b></summary>${!p.ps?'<p class="nota">A IN 161/2022 não traz padrão específico para cerveja. O controle segue a especificação da cervejaria, e nossas microbiologistas ajudam a montar o plano.</p>':`<table class="pilha2"><thead><tr><th>Parâmetro</th>${p.lv?'':'<th>Amostras</th>'}<th>Limite</th><th>Máximo</th></tr></thead><tbody>${p.it.map(x=>`<tr><th scope="row">${x.n}</th>${p.lv?'':`<td data-l="Amostras"><span class="am" role="img" aria-label="${x.q} amostras, ${x.c} com tolerância">${Array.from({length:x.q},(_,k)=>`<i class="${k<x.c?'c':''}"></i>`).join('')}</span></td>`}<td data-l="Limite">${x.m}</td><td data-l="Máximo"${x.M?'':' class="na"'}>${x.M||(x.m===A0?'Não se aplica':x.m)}</td></tr>`).join('')}</tbody></table><p class="nota">Base: ${p.norma}. ${p.lv?'A norma traz os limites, mas o número de amostras é definido pela empresa.':'Cada círculo é uma amostra. Os laranjas mostram quantas podem passar do limite sem ultrapassar o máximo.'}</p>`}</details>`).join('');
+  q('.wa').href='https://wa.me/5548998220565?text='+encodeURIComponent('Olá! Usei a calculadora do site e quero uma proposta.\n\n'+P.map((p,i)=>`${i+1}. ${p.nome}: ${p.L} lotes por mês${p.lv?`, ${p.a} ${p.a>1?'amostras':'amostra'} por lote`:''}${p.ps?`, ${fmt(p.t)} ensaios`:' (sem padrão específico na norma)'}`).join('\n')+`\n\nTotal: ${fmt(T)} ensaios por mês`+(AL.length?'\n\nPor análise:\n'+AL.map(([k,x])=>`- ${k}: ${fmt(x.t)}`).join('\n'):''));
  };
- const h=location.hash.slice(1);if([...q('.pr').options].some(o=>o.value===h))q('.pr').value=h;
- el.addEventListener('input',calc);calc();
+ const h=location.hash.slice(1);novo(h);
+ ol.addEventListener('input',e=>{aberto=linhas().indexOf(e.target.closest('li'));calc()});
+ ol.addEventListener('change',e=>{if(e.target.type==='number')e.target.value=Math.min(+e.target.max,Math.max(1,Math.round(+e.target.value)||1))});
+ ol.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const li=b.closest('li');
+  if(b.dataset.d){const i=b.parentNode.querySelector('input');i.value=Math.min(+i.max,Math.max(1,(+i.value||1)+ +b.dataset.d));aberto=linhas().indexOf(li)}
+  else{const p=li.previousElementSibling||li.nextElementSibling;li.remove();p.querySelector('.pr').focus()}calc()});
+ mais.onclick=()=>{const li=novo();aberto=linhas().length-1;calc();li.querySelector('.pr').focus({preventScroll:true});li.scrollIntoView({block:'nearest'})};
+ q('.modo').onclick=e=>{if(e.target.dataset.m){modo=e.target.dataset.m;calc()}};
+ det.addEventListener('click',e=>{const s=e.target.closest('summary');if(!s)return;e.preventDefault();const i=+s.parentNode.dataset.i;aberto=aberto===i?-1:i;det.querySelectorAll('details').forEach((d,k)=>d.open=k===aberto)});
+ calc();
 }
 const ab=document.getElementById('analiso');
 if(ab){ab.innerHTML='<option value="">O que você produz ou analisa?</option>'+['beb','cosm','carn'].map(k=>`<optgroup label="${S[k].nome}">${Object.entries(S[k].p).map(([i,p])=>`<option value="${k}.${i}">${p[0]}</option>`).join('')}</optgroup>`).join('');
