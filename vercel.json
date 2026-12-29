@@ -4,12 +4,12 @@
   {
    "source": "/solucoes",
    "destination": "/#segmentos",
-   "permanent": true
+   "permanent": false
   },
   {
    "source": "/linhas-de-produto",
    "destination": "/#oferta",
-   "permanent": true
+   "permanent": false
   }
  ],
  "headers": [

@@ -49,14 +49,24 @@ for(const el of document.querySelectorAll('[data-calc]')){
   let res;
   if(!ps){q('.out').innerHTML='<div class="res"><p class="g">A IN 161/2022 não traz padrão específico para cerveja. O controle segue a especificação da cervejaria, e nossas microbiologistas ajudam a montar o plano.</p></div>';res=`Produto: ${nome}\nLotes por mês: ${L}`}
   else{const lote=ps.reduce((t,p)=>t+(p[1]??a),0);
-   q('.out').innerHTML=`<div class="res"><div><strong class="num">${fmt(lote*L)}</strong><p class="g" style="margin-top:22px">ensaios por mês. ${ps.length>1?`São ${ps.length} parâmetros`:'É 1 parâmetro'} e ${lote} ensaios por lote do produto.</p><p class="nota">${norma}</p></div>
+   q('.out').innerHTML=`<div class="linha"><strong class="num">${fmt(lote*L)}</strong><p class="g">ensaios por mês. ${ps.length>1?`São ${ps.length} parâmetros`:'É 1 parâmetro'} e ${lote} ensaios por lote do produto. Base: ${norma}.</p></div>
    <div><table class="pilha2"><thead><tr><th>Parâmetro</th>${livre?'':'<th>Amostras</th>'}<th>Limite</th><th>Máximo</th></tr></thead><tbody>${ps.map(([n,q,c,m,M])=>`<tr><th scope="row">${n}</th>${livre?'':`<td data-l="Amostras"><span class="am" role="img" aria-label="${q} amostras, ${c} com tolerância">${Array.from({length:q},(_,j)=>`<i class="${j<c?'c':''}"></i>`).join('')}</span></td>`}<td data-l="Limite">${m}</td><td data-l="Máximo">${M||(m===A?'Não se aplica':m)}</td></tr>`).join('')}</tbody></table>
-   <p class="nota">${livre?'A norma traz os limites, mas o número de amostras é definido pela empresa.':'Cada círculo é uma amostra. Os laranjas mostram quantas podem passar do limite sem ultrapassar o máximo.'}</p></div></div>`;
+   <p class="nota">${livre?'A norma traz os limites, mas o número de amostras é definido pela empresa.':'Cada círculo é uma amostra. Os laranjas mostram quantas podem passar do limite sem ultrapassar o máximo.'}</p></div>`;
    res=`Produto: ${nome}\nNorma: ${norma}\nLotes por mês: ${L}\nEnsaios por mês: ${fmt(lote*L)}`}
   q('.wa').href='https://wa.me/5548998220565?text='+encodeURIComponent('Olá! Usei a calculadora do site e quero uma proposta.\n\n'+res);
  };
+ const h=location.hash.slice(1);if([...q('.pr').options].some(o=>o.value===h))q('.pr').value=h;
  el.addEventListener('input',calc);calc();
 }
+const ab=document.getElementById('analiso');
+if(ab){ab.innerHTML='<option value="">O que você produz ou analisa?</option>'+['beb','cosm','carn'].map(k=>`<optgroup label="${S[k].nome}">${Object.entries(S[k].p).map(([i,p])=>`<option value="${k}.${i}">${p[0]}</option>`).join('')}</optgroup>`).join('');
+ ab.form.addEventListener('submit',e=>{e.preventDefault();location.href='calculadora.html'+(ab.value?'#'+ab.value:'')})}
+for(const v of document.querySelectorAll('[data-vit]')){const B=[...v.querySelectorAll('.abas button')],I=[...v.querySelectorAll('.palco img')];
+ const vai=n=>{B.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n)});I.forEach((x,i)=>x.classList.toggle('on',i===n))};
+ B.forEach((b,i)=>b.onclick=()=>vai(i));vai(0)}
+const vd=document.getElementById('tour');if(vd){const C=[...document.querySelectorAll('.caps button')];
+ C.forEach(b=>b.onclick=()=>{vd.currentTime=+b.dataset.t;vd.play().catch(()=>{})});
+ vd.ontimeupdate=()=>{const t=vd.currentTime;C.forEach((b,i)=>b.classList.toggle('on',t>=+b.dataset.t&&(!C[i+1]||t<+C[i+1].dataset.t)))}}
 const m=document.querySelector('.menu');if(m)m.onclick=()=>{const n=document.querySelector('.topo nav');m.setAttribute('aria-expanded',n.classList.toggle('on'))};
 const f=document.querySelector('form.ct');if(f)f.addEventListener('submit',e=>{e.preventDefault();const t=[...new FormData(f)].filter(x=>x[1]).map(([k,v])=>`${k}: ${v}`).join('\n');const a=document.getElementById('abrir');a.href='https://wa.me/5548998220565?text='+encodeURIComponent('Olá! Vim pelo site da Kitlabor.\n\n'+t);a.hidden=false;a.focus()});
 }
