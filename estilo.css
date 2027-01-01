@@ -234,8 +234,8 @@ form.ct{display:grid;grid-template-columns:1fr 1fr;gap:16px}form.ct label{displa
 .banc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.8vh,20px) clamp(14px,1.8vw,32px);counter-reset:none}
 .banc ol li{display:grid;align-content:start;gap:.3em;border-top:2px solid var(--linha);padding-top:clamp(8px,1.2vh,14px);counter-increment:none}
 .banc ol li::before{display:none}
-.banc ol span{font:400 clamp(14px,1.1vw,18px)/1 'Libre Baskerville',Georgia,serif;color:#90A2AE}
-.banc ol p{line-height:1.4;font-size:.93em;color:#7C8B95}
+.banc ol span{font:400 clamp(14px,1.1vw,18px)/1 'Libre Baskerville',Georgia,serif;color:#7A8B96}
+.banc ol p{line-height:1.4;font-size:.93em;color:#5C6C78}
 .banc .ativo{display:grid;align-content:center;gap:.35em;background:var(--marinho);color:#fff;border-radius:10px;padding:clamp(16px,2.6vh,30px) clamp(18px,2vw,32px)}
 .banc .ativo span{font:400 clamp(26px,2.6vw,44px)/1 'Libre Baskerville',Georgia,serif;color:var(--laranja)}
 .banc .ativo p{font:400 clamp(19px,min(1.8vw,3.4vh),28px)/1.2 'Libre Baskerville',Georgia,serif;color:#fff}
