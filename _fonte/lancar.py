@@ -19,6 +19,9 @@ open('politica-de-privacidade.html','w').write(c)
 R=[]
 for f in sorted(glob.glob('*.html')):
     s=open(f).read(); s=re.sub(r'<meta name="claude:search"[^>]*>\n?','',s).replace(D+'/politica-de-privacidade/','/politica-de-privacidade' if f=='404.html' else 'politica-de-privacidade.html')
+    # links limpos: sem .html, para o menu nao custar um redirecionamento a cada clique
+    s=re.sub(r'href="/?index\.html(#[^"]*)?"', lambda m:'href="/'+(m.group(1) or '')+'"', s)
+    s=re.sub(r'href="/?([a-z0-9-]+)\.html(#[^"]*)?"', lambda m:'href="/'+m.group(1)+(m.group(2) or '')+'"', s)
     s=s.replace('Política de privacidade</a>. ','Política de privacidade</a>. <a href="#cookies" data-cookies>Preferências de cookies</a>. ',1)
     if f!='404.html':
         u=D+rota(f); R.append(u); s=s.replace('<meta name="robots" content="noindex">',f'<link rel="canonical" href="{u}"><meta property="og:url" content="{u}"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="{D}/img/compartilhar.jpg"><meta name="twitter:card" content="summary_large_image">')
