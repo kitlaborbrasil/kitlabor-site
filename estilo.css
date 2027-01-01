@@ -300,3 +300,25 @@ form.ct{display:grid;grid-template-columns:1fr 1fr;gap:16px}form.ct label{displa
 body:has(.ck) .zap{display:none}
 @media(max-width:640px){.zap{padding:.9em;border-radius:50%}.zap span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.zap{transition:none}}
+
+/* submenu de Segmentos */
+.topo .seg{position:relative;display:flex}
+.topo .seg>button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:10px 0;border-bottom:2px solid transparent;display:flex;align-items:center;gap:.4em}
+.topo .seg>button::after{content:"";width:.42em;height:.42em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.topo .seg>button[aria-expanded=true]::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.topo .seg>button.aqui{border-bottom-color:currentColor}
+.topo .seg>button:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+.topo .sub{position:absolute;top:calc(100% + 10px);left:-18px;min-width:248px;background:#fff;color:var(--grafite);border-radius:10px;padding:8px;box-shadow:0 18px 44px rgba(6,41,74,.22);display:grid;gap:2px;font-size:16px}
+.topo .sub[hidden]{display:none}
+.topo .sub a{padding:11px 14px;border-radius:7px;border-bottom:0;color:var(--grafite);text-decoration:none;white-space:nowrap}
+.topo .sub a:hover{background:#EEF3F8;color:var(--azul)}
+.topo .sub a[aria-current]{color:var(--azul);font-weight:600}
+.topo .sub .todos{border-top:1px solid var(--linha);margin-top:4px;padding-top:12px;border-radius:0 0 7px 7px;font-size:15px;color:var(--texto)}
+@media(max-width:900px){
+ .topo .seg{display:block}
+ .topo .seg>button{width:100%;justify-content:space-between;padding:13px 0;font-size:18px}
+ .topo .sub{position:static;min-width:0;box-shadow:none;padding:0 0 6px 14px;border-radius:0;font-size:17px}
+ .topo .sub a{padding:11px 0}
+ .topo .sub a:hover{background:none}
+ .topo .sub .todos{padding-top:11px}
+}

@@ -143,3 +143,14 @@ const cf=document.getElementById('cert');if(cf){const lo=document.getElementById
 
 /* botao flutuante de WhatsApp: sempre visivel, em todas as paginas */
 {const z=document.querySelector('.zap');if(z){requestAnimationFrame(()=>z.classList.add('ve'))}}
+
+/* submenu de Segmentos: clique, teclado e fechar ao sair */
+{const cx=document.querySelector('.topo .seg');if(cx){
+ const bt=cx.querySelector('button'),pn=cx.querySelector('.sub');
+ const abre=v=>{pn.hidden=!v;bt.setAttribute('aria-expanded',v)};
+ bt.addEventListener('click',()=>abre(pn.hidden));
+ cx.addEventListener('focusout',e=>{if(!cx.contains(e.relatedTarget))abre(false)});
+ document.addEventListener('click',e=>{if(!cx.contains(e.target))abre(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pn.hidden){abre(false);bt.focus()}});
+ addEventListener('resize',()=>abre(false),{passive:true});
+}}
