@@ -186,3 +186,22 @@ form.ct{display:grid;grid-template-columns:1fr 1fr;gap:16px}form.ct label{displa
 @media(max-width:860px){.cad .cab,.rot .cab,.dec .cab,.lados,.rot>ol,.cor2{grid-template-columns:1fr}.cad .cab,.rot .cab,.dec .cab{gap:14px}.cad ol{grid-template-columns:1fr;min-height:0}.cad li{min-height:230px;box-shadow:0 -1px 0 rgba(255,255,255,.25)}.cad li p,.cad li b{min-height:0}.cad li::after{background:linear-gradient(to right,rgba(26,12,0,.93) 30%,rgba(26,12,0,.35))}.cad li p{max-width:17em}.rot .fim{display:grid}.cor2{row-gap:40px}.cor2 figure>img{max-width:300px}}
 .rot em,.cad em,.cor2 em{white-space:nowrap}
 @media(max-height:680px) and (min-width:901px){.rot{gap:16px;padding-block:22px}}
+
+/* cárneos e laticínios */
+.tempo .cab{align-items:start}
+.linha2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,40px)}
+.linha2 li{border-top:3px solid var(--linha);padding-top:16px;display:grid;align-content:start;gap:.45em}
+.linha2 li>span{font-weight:600;font-size:.9em;letter-spacing:.02em;color:var(--texto)}
+.linha2 h3{font:400 clamp(21px,min(1.9vw,3.6vh),30px)/1.2 'Libre Baskerville',Georgia,serif}.linha2 li p{line-height:1.55}
+.linha2 .ok{border-top-color:var(--azul)}.linha2 .ok>span{color:var(--azul)}
+.cor3{background:var(--marinho);color:#fff;align-content:center;gap:clamp(20px,3.6vh,40px)}
+.cor3 .cab{display:grid;gap:clamp(14px,2.6vh,26px);justify-items:start}.cor3 .logo{display:block;width:clamp(170px,14vw,235px);height:auto}
+.cor3>ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,56px)}
+.cor3>ul>li{display:grid;align-content:start;gap:.5em;text-align:center;justify-items:center}
+.cor3>ul>li::before{display:none}
+.cor3 li img{width:100%;max-width:min(300px,30svh);height:auto;border-radius:50%;filter:drop-shadow(0 18px 36px rgba(0,8,18,.5));margin-bottom:.5em}
+.cor3 h3{font-weight:600;font-size:1.02em}.cor3 .cor{display:flex;align-items:center;gap:.55em;color:#fff;font-weight:500}.cor3 .cor i{width:1em;height:1em;border-radius:50%;box-shadow:0 0 0 2px #E4E3DC;flex:none}
+.cor3 li p:last-child{color:#DCE6EE;line-height:1.5;font-size:.95em}
+.cor3 .fim{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid rgba(255,255,255,.22);padding-top:clamp(16px,2.6vh,28px)}.cor3 .fim .t2{color:#fff}
+.cor3 small{opacity:.75;margin-top:-.6em}
+@media(max-width:860px){.linha2,.cor3>ul{grid-template-columns:1fr}.cor3 .fim{display:grid;justify-items:start}.cor3 li img{max-width:230px}.tempo .nota{margin-top:6px}}
