@@ -29,6 +29,7 @@ def pagina(arq,titulo,desc,corpo,zap,pe=None):
 {corpo}
 </main>
 {pe}
+<a class="zap" href="{wa(zap)}" aria-label="Falar com a Kitlabor no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.2 8.2 0 0 1-11.9 7.3L3.5 20.4l1.6-4.8A8.2 8.2 0 1 1 20.5 11.6z"/></svg><span>WhatsApp</span></a>
 <script src="site.js"></script>
 </body>
 </html>
