@@ -322,3 +322,6 @@ body:has(.ck) .zap{display:none}
  .topo .sub a:hover{background:none}
  .topo .sub .todos{padding-top:11px}
 }
+
+.outracalc{border-top:1px solid var(--linha)}
+.outracalc .acoes{margin-top:clamp(12px,2vh,20px)}
