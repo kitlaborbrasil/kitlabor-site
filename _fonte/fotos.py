@@ -71,3 +71,8 @@ for f,n_,b,cx in (('car-esteira.jpg','p-esteira',.44,.5),('car-linha.jpg','p-lin
     i=ab('o/'+f); W,H=i.size; cw=min(W,int(H*.72)); ch=min(H,int(cw/.72)); x=int(min(max(cx*W-cw/2,0),W-cw)); i=i.crop((x,(H-ch)//2,x+cw,(H-ch)//2+ch)).resize((720,1000),Image.LANCZOS)
     L=np.asarray(i.convert('L')).astype(float)/255; L=np.clip(L**(np.log(b)/np.log(L.mean())),0,1)[...,None]; e,m,c=hx('#260b03'),hx('#cf4a12'),hx('#ffd9bf')
     sv(np.where(L<.5,e+(m-e)*L*2,m+(c-m)*(L-.5)*2),n_,74)
+# bebidas: onde a Pseudomonas se instala
+for f,n_,b,cx in (('beb-vedacao.jpg','b-vedacao',.42,.5),('beb-valvula.jpg','b-valvula',.42,.5)):
+    i=ab('o/'+f); W,H=i.size; cw=min(W,int(H*.9)); ch=min(H,int(cw/.9)); x=int(min(max(cx*W-cw/2,0),W-cw)); i=i.crop((x,(H-ch)//2,x+cw,(H-ch)//2+ch)).resize((900,1000),Image.LANCZOS)
+    L=np.asarray(i.convert('L')).astype(float)/255; L=np.clip(L**(np.log(b)/np.log(L.mean())),0,1)[...,None]; e,m,c=hx('#011726'),hx('#005996'),hx('#c4e3f5')
+    sv(np.where(L<.5,e+(m-e)*L*2,m+(c-m)*(L-.5)*2),n_,76)
