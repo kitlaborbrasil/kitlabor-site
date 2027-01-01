@@ -290,3 +290,13 @@ form.ct{display:grid;grid-template-columns:1fr 1fr;gap:16px}form.ct label{displa
 .custo .junto li::before{content:"";position:absolute;left:0;top:.6em;width:.4em;height:.4em;border-radius:50%;background:var(--laranja)}
 .custo .junto b{color:#fff;font-weight:600}
 .custo .out .nota{margin-top:clamp(6px,1.2vh,14px)}
+
+/* botao flutuante de WhatsApp */
+.zap{position:fixed;right:clamp(13px,1.9vw,26px);bottom:clamp(13px,1.9vw,26px);z-index:50;display:flex;align-items:center;gap:.55em;background:#0E7C45;color:#fff;border-radius:999px;padding:.78em 1.1em;font:600 15px/1 Montserrat,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 26px rgba(3,16,28,.32);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,background .15s}
+.zap.ve{opacity:1;visibility:visible;transform:none}
+.zap svg{width:21px;height:21px;flex:none}
+.zap:hover{background:#0B6B3A;color:#fff}
+.zap:focus-visible{outline:3px solid #F5821F;outline-offset:3px}
+body:has(.ck) .zap{display:none}
+@media(max-width:640px){.zap{padding:.9em;border-radius:50%}.zap span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.zap{transition:none}}
