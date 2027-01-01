@@ -23,7 +23,9 @@ def pagina(arq,titulo,desc,corpo,zap,pe=None):
 <meta name="claude:search" content="Site novo da Kitlabor, versão de teste. {desc}">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}">
-<link rel="icon" href="img/icone.png">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="img/icone.png" sizes="any">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/titulo-leve.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
