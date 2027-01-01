@@ -141,14 +141,5 @@ const cf=document.getElementById('cert');if(cf){const lo=document.getElementById
  el.querySelectorAll('input').forEach(i=>i.addEventListener('input',conta));conta();
 }}
 
-/* botao flutuante de WhatsApp: aparece depois da primeira tela e some quando um CTA de WhatsApp esta visivel */
-{const z=document.querySelector('.zap');if(z){
- const vis=new Set();
- const ver=()=>z.classList.toggle('ve',scrollY>innerHeight*.7&&vis.size===0);
- const alvos=[...document.querySelectorAll('a[href*="wa.me"]')].filter(a=>a!==z);
- if(window.IntersectionObserver&&alvos.length){
-  const io=new IntersectionObserver(es=>{for(const e of es){e.isIntersecting?vis.add(e.target):vis.delete(e.target)}ver()},{threshold:0});
-  alvos.forEach(a=>io.observe(a));
- }
- addEventListener('scroll',ver,{passive:true});addEventListener('resize',ver,{passive:true});ver();
-}}
+/* botao flutuante de WhatsApp: sempre visivel, em todas as paginas */
+{const z=document.querySelector('.zap');if(z){requestAnimationFrame(()=>z.classList.add('ve'))}}

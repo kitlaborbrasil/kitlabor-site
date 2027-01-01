@@ -121,7 +121,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--laranja)
 .duo{padding:0;grid-template-columns:1fr 1fr;align-content:stretch}.duo>div{padding:var(--v) var(--lado);display:grid;align-content:center}.duo .t1{max-width:12em}
 .duo figure img{height:min(52vh,460px);width:auto;margin-bottom:clamp(14px,3vh,28px);mix-blend-mode:multiply;-webkit-mask:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 8%,#000 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 8%,#000 94%,transparent);mask-composite:intersect}
 /* rodapé */
-.pe{background:var(--azul);color:#fff;padding:clamp(40px,8vh,84px) var(--lado) 26px}.pe.alto{padding-top:clamp(56px,13vh,130px)}
+.pe{background:var(--azul);color:#fff;padding:clamp(40px,8vh,84px) var(--lado) 26px;padding-bottom:calc(26px + 62px)}.pe.alto{padding-top:clamp(56px,13vh,130px)}
 .pe .q{font:400 clamp(30px,min(4.2vw,8vh),66px)/1.2 'Titulo Leve','Libre Baskerville',Georgia,serif;letter-spacing:-.015em}
 .pe .cab{display:grid;grid-template-columns:7fr 5fr;gap:28px 72px;align-items:end}.pe .f{display:flex;flex-wrap:wrap;gap:16px 56px;font-size:14px;line-height:1.6;color:#E3EDF5;border-top:1px solid rgba(255,255,255,.3);padding-top:20px;margin-top:clamp(28px,6vh,60px)}.pe .f span:last-child{flex:1 1 320px}
 form.ct{display:grid;grid-template-columns:1fr 1fr;gap:16px}form.ct label{display:grid;gap:6px;font-weight:600}form.ct .t{grid-column:1/-1}
