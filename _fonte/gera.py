@@ -6,7 +6,12 @@ NAV=[('index.html#segmentos','Segmentos'),('produtos.html','Produtos'),('labrepo
 FIM='<div class="f"><span><a href="https://wa.me/5548998220565">WhatsApp (48) 99822-0565</a><br><a href="tel:+554830235224">Telefone (48) 3023-5224</a></span><span><a href="mailto:atendimento@kitlabor.com.br">atendimento@kitlabor.com.br</a><br>Rua Almirante Lucas Boiteux, 57, Florianópolis/SC</span><span>Atendemos indústrias, companhias de saneamento e laboratórios ambientais e de análises de alimentos. Não atuamos em análises clínicas.<br>Kitlabor Comércio de Produtos para Laboratórios Ltda. CNPJ 09.164.441/0001-01. <a href="https://kitlabor.com.br/politica-de-privacidade/">Política de privacidade</a>. <a href="http://biologico.glabnet3.com.br/cliente/login/">Área do cliente</a></span></div>'
 SETA='<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i>'
 def pagina(arq,titulo,desc,corpo,zap,pe=None):
-    nav=''.join(f'<a href="{u}"{" aria-current=page" if u==arq else ""}>{t}</a>' for u,t in NAV)
+    naseg=any(arq==a for _,a,_,_ in SEG)
+    sub=''.join(f'<a href="{a}"{" aria-current=page" if a==arq else ""}>{n}</a>' for _,a,n,_ in SEG)
+    nav=(f'<div class="seg"><button type="button" aria-expanded="false" aria-controls="subseg"'
+         f'{" class=aqui" if naseg else ""}>Segmentos</button>'
+         f'<div class="sub" id="subseg" hidden>{sub}<a class="todos" href="index.html#segmentos">Ver os quatro segmentos</a></div></div>'
+         + ''.join(f'<a href="{u}"{" aria-current=page" if u==arq else ""}>{t}</a>' for u,t in NAV[1:]))
     pe=pe or f'<footer class="pe"><div class="cab"><h2 class="t1">Conte o que você <i>analisa</i></h2><div><p class="g" style="color:#DCE6EE">Mais de 500 empresas são atendidas pela Kitlabor todo mês. Uma microbiologista entende a sua rotina e indica o que usar.</p><div class="acoes"><a class="b" href="{wa(zap)}">Chamar no WhatsApp</a></div></div></div>{FIM}</footer>'
     open(arq,'w').write(f'''<!DOCTYPE html>
 <html lang="pt-BR" class="topoB{'' if 'class="abre' in corpo[:60] or 'class="tela foto' in corpo[:60] else ' claro'}">
