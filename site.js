@@ -118,3 +118,28 @@ const cf=document.getElementById('cert');if(cf){const lo=document.getElementById
 {const f={placas:'Placa',frascos:'Frasco',tubos:'Tubo',chromagar:'CHROMagar'}[location.hash.slice(1)],b=f&&document.querySelector(`.filtros [data-f="${f}"]`);if(b){b.click();addEventListener('load',()=>document.getElementById('meios').scrollIntoView())}}
 /* seção de produtos: a opção 2 fica guardada em ?opcao=2, sem botão na tela */
 {const o=document.getElementById('oferta');if(o){if(new URLSearchParams(location.search).get('opcao')==='2')o.querySelectorAll('section').forEach(s=>s.hidden=s.dataset.o!=='2');if(location.hash==='#oferta')addEventListener('load',()=>o.scrollIntoView({behavior:'instant'}))}}
+
+/* calculadora de custo do meio preparado (página Laboratórios) */
+{const el=document.querySelector('[data-custo]');if(el){
+ const v=k=>{const i=el.querySelector('#c-'+k);return Math.max(0,parseFloat(String(i.value).replace(',','.'))||0)};
+ const rs=x=>'R$ '+x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const n0=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:0});
+ const n1=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+ const conta=()=>{
+  const placas=v('placas'),lote=Math.max(1,v('lote')),tempo=v('tempo'),hora=v('hora'),meio=v('meio'),vazia=v('vazia'),perda=Math.min(90,v('perda'));
+  const lotes=placas?Math.ceil(placas/lote):0,horas=lotes*tempo/60,mo=horas*hora;
+  const mat=placas*(meio+vazia),total=mo+mat,uteis=placas*(1-perda/100),porPlaca=uteis?total/uteis:0;
+  el.querySelector('.num').textContent=placas?n1(horas):'';
+  el.querySelector('.tot').textContent=placas?`horas por mês só preparando meio, em ${n0(lotes)} ${lotes===1?'lote':'lotes'}`:'Coloque as placas por mês para ver o resultado.';
+  el.querySelector('.res').innerHTML=placas?[
+   ['Custo por placa aproveitada',rs(porPlaca)],
+   ['Mão de obra no mês',rs(mo)],
+   ['Material no mês',rs(mat)],
+   ['Total no mês',rs(total)],
+   ['Placas aproveitadas',n0(uteis)+' de '+n0(placas)]
+  ].map(([a,b],i)=>`<div${i===0?' class="forte"':''}><dt>${a}</dt><dd>${b}</dd></div>`).join(''):'';
+  const txt=placas?`Olá! Usei a calculadora de custo do site da Kitlabor. Hoje preparo ${n0(placas)} placas por mês, em ${n0(lotes)} lotes, o que dá ${n1(horas)} horas de preparo por mês e um custo de ${rs(porPlaca)} por placa aproveitada (${rs(total)} no mês). Quero comparar com uma proposta de placas prontas.`:'Olá! Quero uma proposta de placas prontas para o meu laboratório.';
+  el.querySelector('.wa').href='https://wa.me/5548998220565?text='+encodeURIComponent(txt);
+ };
+ el.querySelectorAll('input').forEach(i=>i.addEventListener('input',conta));conta();
+}}
