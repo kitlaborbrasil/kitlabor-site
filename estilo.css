@@ -283,3 +283,10 @@ form.ct{display:grid;grid-template-columns:1fr 1fr;gap:16px}form.ct label{displa
 .custo .res .forte dt{color:#fff;font-weight:600}
 .custo .res .forte dd{color:var(--laranja);font-size:1.15em}
 @media(max-width:860px){.custo .campos{grid-template-columns:1fr}}
+
+.custo .sub{margin-top:clamp(12px,2.2vh,24px);font-weight:600;color:#fff}
+.custo .junto{list-style:none;margin:.5em 0 0;padding:0;display:grid;gap:clamp(5px,.9vh,10px)}
+.custo .junto li{color:#DCE6EE;line-height:1.45;font-size:.92em;padding-left:1.1em;position:relative}
+.custo .junto li::before{content:"";position:absolute;left:0;top:.6em;width:.4em;height:.4em;border-radius:50%;background:var(--laranja)}
+.custo .junto b{color:#fff;font-weight:600}
+.custo .out .nota{margin-top:clamp(6px,1.2vh,14px)}
